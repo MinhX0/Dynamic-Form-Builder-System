@@ -1,5 +1,6 @@
 package com.minh_xo.dynamicformbuilder.domain.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -59,10 +60,12 @@ public class User {
 
     @Builder.Default
     @OneToMany(mappedBy = "createdBy")
+    @JsonIgnore
     private List<Form> createdForms = new ArrayList<>();
 
     @Builder.Default
     @OneToMany(mappedBy = "user")
+    @JsonIgnore
     private List<FormSubmission> submissions = new ArrayList<>();
 
     @PrePersist

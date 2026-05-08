@@ -1,5 +1,6 @@
 package com.minh_xo.dynamicformbuilder.domain.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -65,6 +66,7 @@ public class Form {
 
     @Builder.Default
     @OneToMany(mappedBy = "form")
+    @JsonIgnore
     private List<FormSubmission> submissions = new ArrayList<>();
 
     @PrePersist
