@@ -11,5 +11,6 @@ public interface FormFieldService {
     FormField addField(Long formId, FormField field);
 
     FormField updateField(Long formId, Long fieldId, FormField field);
+    void deleteField(Long formId, Long fieldId);
 }
 

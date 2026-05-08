@@ -19,8 +19,12 @@ public interface FormService {
 
     Form createForm(Form form);
 
+    void deleteForm(Long id);
+
     Form addField(Long formId, FormField field);
 
     FormField updateField(Long formId, Long fieldId, FormField field);
+
+    Form deleteField(Long formId, Long fieldId);
 }
 

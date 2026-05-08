@@ -42,6 +42,13 @@ public class AdminFormController {
 		return ResponseEntity.ok(form);
 	}
 
+	@DeleteMapping("/{id}")
+	@PreAuthorize("hasRole('ADMIN')")
+	public ResponseEntity<Void> deleteForm(@PathVariable Long id) {
+		formService.deleteForm(id);
+		return ResponseEntity.ok().build();
+	}
+
 	@PostMapping("/{id}/fields")
 	@PreAuthorize("hasRole('ADMIN')")
 	public ResponseEntity<Form> addField(@PathVariable Long id, @Valid @RequestBody FormFieldRequest req) {
@@ -70,6 +77,14 @@ public class AdminFormController {
 		field.setValidationRules(req.getValidationRules());
 		FormField updated = formService.updateField(id, fid, field);
 		return ResponseEntity.ok(updated);
+	}
+
+	@DeleteMapping("{id}/fields/{fid}")
+	@PreAuthorize("hasRole('ADMIN')")
+	public ResponseEntity <Form> deleteField(@PathVariable Long id, @PathVariable Long fid) {
+		formService.deleteField(id, fid);
+		Form updated = formService.requireWithDetailsById(id);
+		return ResponseEntity.status(HttpStatus.CREATED).body(updated);
 	}
 }
 

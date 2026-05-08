@@ -42,6 +42,19 @@ public class FormServiceImpl implements FormService {
     }
 
     @Override
+    public void deleteForm(Long id) {
+        formRepository.findById(id)
+                .ifPresentOrElse(form -> {
+                            formRepository.delete(form);
+                            return;
+                        },
+                        () -> {
+                            throw new ResourceNotFoundException("Form not found: " + id);
+                        }
+                );
+    }
+
+    @Override
     @Transactional(readOnly = true)
     public Form requireWithDetailsById(Long id) {
         return formRepository.findWithDetailsById(id)
@@ -64,6 +77,13 @@ public class FormServiceImpl implements FormService {
     public FormField updateField(Long formId, Long fieldId, FormField field) {
         return formFieldService.updateField(formId, fieldId, field);
     }
+
+    @Override
+    public Form deleteField(Long formId, Long fieldId) {
+        formFieldService.deleteField(formId, fieldId);
+        return requireWithDetailsById(formId);
+    }
+
 }
 
 

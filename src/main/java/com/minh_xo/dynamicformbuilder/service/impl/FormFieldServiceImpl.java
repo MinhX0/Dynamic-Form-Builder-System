@@ -48,6 +48,13 @@ public class FormFieldServiceImpl implements FormFieldService {
     }
 
     @Override
+    public void deleteField(Long formId, Long fieldId) {
+        FormField existing = formFieldRepository.findByIdAndFormId(fieldId, formId)
+                .orElseThrow(() -> new ResourceNotFoundException("Form field not found: " + fieldId));
+        formFieldRepository.delete(existing);
+    }
+
+    @Override
     public FormField updateField(Long formId, Long fieldId, FormField field) {
         FormField existing = formFieldRepository.findByIdAndFormId(fieldId, formId)
                 .orElseThrow(() -> new ResourceNotFoundException("Form field not found: " + fieldId));
