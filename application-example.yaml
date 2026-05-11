@@ -1,0 +1,26 @@
+# Example configuration file for Dynamic Form Builder
+# Copy this to your environment and customize the values
+
+spring:
+  application:
+    name: Dynamic Form Builder
+  datasource:
+    # MySQL connection URL
+    # Format: jdbc:mysql://<host>:<port>/<database>
+    url: jdbc:mysql://localhost:3306/db_test_app
+    driverClassName: com.mysql.cj.jdbc.Driver
+    # MySQL credentials
+    username: root
+    password: your_password_here
+  jpa:
+    hibernate:
+      # Set to 'validate' in production to ensure schema exists
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+server:
+  # Application port
+  port: 8080
